@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqloj8h8mmqi6"]
+
+[ext_resource type="FontFile" uid="uid://cxffesobtrhut" path="res://AGENCYR.TTF" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://1c4leda48w4p" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="Script" uid="uid://da78cmsp15jm1" path="res://button.gd" id="2_7vrkn"]
+[ext_resource type="Script" uid="uid://cstqh6qbs38jp" path="res://info.gd" id="4_glbon"]
+[ext_resource type="Script" uid="uid://b5lo862fii5or" path="res://infoback.gd" id="5_glbon"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font = ExtResource("1_06t4h")
+font_size = 106
+
+[sub_resource type="LabelSettings" id="LabelSettings_jix8l"]
+font = ExtResource("1_06t4h")
+font_size = 25
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jix8l")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 73.0
+offset_right = 795.0
+offset_bottom = 200.0
+text = "Alwanis rope"
+label_settings = SubResource("LabelSettings_7vrkn")
+
+[node name="Play" type="Button" parent="."]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 312.0
+offset_right = 486.0
+offset_bottom = 395.0
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_focus_color = Color(0, 0.9490196, 0.9490196, 1)
+theme_override_colors/font_pressed_color = Color(1, 0, 1, 1)
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 25
+text = "Play"
+autowrap_mode = 2
+script = ExtResource("2_7vrkn")
+
+[node name="Info" type="Button" parent="."]
+layout_mode = 0
+offset_left = 672.0
+offset_top = 312.0
+offset_right = 791.0
+offset_bottom = 392.0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 25
+text = "Info
+"
+script = ExtResource("4_glbon")
+
+[node name="LabelInfo" type="Label" parent="."]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 48.0
+offset_right = 747.0
+offset_bottom = 305.0
+text = "Who is Wanis?
+
+One of my friend's nickname is \"Wanis\"
+Hes also the player that you are playing as.
+
+Who made this game?
+
+Made by: Rashgawy
+Rope template by: corodra
+"
+label_settings = SubResource("LabelSettings_jix8l")
+horizontal_alignment = 1
+
+[node name="InfoBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 408.0
+offset_right = 640.0
+offset_bottom = 491.0
+theme_override_fonts/font = ExtResource("1_06t4h")
+theme_override_font_sizes/font_size = 25
+text = "Back"
+script = ExtResource("5_glbon")
+
+[connection signal="pressed" from="Play" to="Play" method="_on_pressed"]
+[connection signal="pressed" from="Info" to="Info" method="_on_pressed"]
+[connection signal="pressed" from="InfoBack" to="InfoBack" method="_on_pressed"]

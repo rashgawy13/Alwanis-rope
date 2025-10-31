@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://cftm1al2pi60b"]
+
+[ext_resource type="PackedScene" uid="uid://5qpkqxeg3qdo" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cebumegn0dqpc" path="res://terrain.gd" id="2_0xm2m"]
+[ext_resource type="FontFile" uid="uid://cxffesobtrhut" path="res://AGENCYR.TTF" id="3_h2yge"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1bvp3"]
+font = ExtResource("3_h2yge")
+font_size = 36
+
+[node name="Main" type="Node2D"]
+
+[node name="Polygon2D2" type="Polygon2D" parent="."]
+position = Vector2(0, 32)
+color = Color(0.640625, 0.640625, 0.640625, 1)
+polygon = PackedVector2Array(200, 392, 200, 424, 800, 424, 800, 392)
+script = ExtResource("2_0xm2m")
+
+[node name="Polygon2D" type="Polygon2D" parent="."]
+color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+polygon = PackedVector2Array(-8, 616, 579, 616, 1168, 616, 1168, 672, -8, 672)
+script = ExtResource("2_0xm2m")
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(145, 550)
+
+[node name="Label" type="Label" parent="."]
+offset_left = 156.0
+offset_top = 479.0
+offset_right = 350.0
+offset_bottom = 502.0
+text = "Use your mouse to swing"
+label_settings = SubResource("LabelSettings_1bvp3")
+
+[node name="Polygon2D3" type="Polygon2D" parent="."]
+position = Vector2(-17, -5)
+color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+polygon = PackedVector2Array(1169, 620, 1453, 557, 1693, 383, 1695, 677, 1684, 965, 1165, 675)
+script = ExtResource("2_0xm2m")
+
+[node name="Polygon2D4" type="Polygon2D" parent="."]
+color = Color(0.6392157, 0.6392157, 0.6392157, 1)
+polygon = PackedVector2Array(1672, 378, 1912, 760, 2355, 941, 1650, 950)
+script = ExtResource("2_0xm2m")
